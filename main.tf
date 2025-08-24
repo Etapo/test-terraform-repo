@@ -1,3 +1,20 @@
+terraform {
+  required_version = ">= 1.0.0"
+  backend "remote" {
+    hostname     = "app.terraform.io"
+    organization = "etapo-org"
+    workspaces {
+      name = "my-aws-app"
+    }
+  }
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
+    }
+  }
+}
+
 provider "aws" {
   region = "ca-central-1"
 }
